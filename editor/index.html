@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self'; base-uri 'none'">
+  <meta name="theme-color" content="#a00030">
+  <title>Редактор акции · Демо «Максимедиа»</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="frame toolbar">
+      <a class="brand" href="../"><img src="../assets/logo.jpg" alt="Рекламное агентство Максимедиа" width="310" height="61"></a>
+      <span class="tag">Демо</span>
+      <a href="../" class="home">На сайт <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="lead">
+      <div>
+        <h1>Редактор акции</h1>
+        <p>Изменения видны только вам. Сайт по общей ссылке останется прежним.</p>
+      </div>
+      <a class="btn primary" id="download" download="maximedia-winter.html" aria-disabled="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать HTML
+      </a>
+    </div>
+    <div class="workspace">
+      <form class="sheet" id="offerForm" autocomplete="off" method="dialog">
+        <div class="row">
+          <h2>Содержание</h2>
+          <button type="button" class="reset" id="resetDraft">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7M4 4v6h6"/></svg>Сбросить
+          </button>
+        </div>
+        <label>Метка <span data-count="badge"></span>
+          <input type="text" name="badge" required maxlength="20" value="Скоро">
+        </label>
+        <label>Заголовок <span data-count="heading"></span>
+          <textarea name="heading" required maxlength="64" rows="2">Скидки на билеты
+в драмтеатр</textarea>
+        </label>
+        <label>Условия акции <span data-count="details"></span>
+          <textarea name="details" required maxlength="150" rows="2">Условия акции появятся здесь</textarea>
+        </label>
+        <label>Текст кнопки <span data-count="action"></span>
+          <input type="text" name="action" required maxlength="24" value="Афиша театра">
+        </label>
+        <label>Ссылка для перехода
+          <input name="url" type="url" required maxlength="1024" value="https://dramydramy.ru/spektakli/" placeholder="https://" spellcheck="false" aria-describedby="urlError">
+        </label>
+        <p id="urlError" aria-live="polite"></p>
+        <div class="save">
+          <button type="submit" class="btn solid">Сохранить в браузере</button>
+          <span id="status" role="status"></span>
+        </div>
+      </form>
+      <section class="view">
+        <div class="row">
+          <h2>Предпросмотр</h2>
+          <div class="sizes" role="group" aria-label="Ширина карточки">
+            <button type="button" aria-label="Компьютер" title="Компьютер" aria-pressed="true" data-size="desktop">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+            </button>
+            <button type="button" aria-label="Телефон" title="Телефон" aria-pressed="false" data-size="phone">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="canvas">
+          <div class="card-width">
+            <article class="panel promo">
+              <span class="soon"></span><h3></h3><p></p>
+              <a class="btn light" target="_blank" rel="noopener noreferrer"></a>
+            </article>
+          </div>
+        </div>
+        <a id="open" class="show" target="_blank" rel="noopener" aria-disabled="true">Посмотреть на сайте
+          <svg viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg>
+        </a>
+        <p id="buildStatus" role="status"></p>
+        <aside>
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          <p>Черновик хранится в этом браузере. Чтобы показать свой вариант коллегам, скачайте HTML и отправьте файл. Для загрузки погоды нужен интернет.</p>
+        </aside>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

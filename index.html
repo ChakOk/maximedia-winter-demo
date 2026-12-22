@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Максимедиа · Новогодний сайт">
+  <meta property="og:description" content="Реклама на ТВ и радио, погода и акции в Нижневартовске. Демонстрационная версия.">
+  <meta property="og:image" content="https://chakok.github.io/maximedia-winter-demo/assets/winter.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Максимедиа — реклама на ТВ и радио в Нижневартовске</title>
+  <meta name="description" content="Рекламное агентство «Максимедиа» в Нижневартовске. Видеоролики, объявления, заставки и реклама на радио. Погода в городе, скидки и акции.">
+  <meta name="theme-color" content="#a00932">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/winter.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="weather.js"></script>
+</head>
+<body id="top">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7.8 3.2 10 8c.3.8 0 1.4-.6 2l-1.6 1.3a14 14 0 0 0 5 5l1.5-1.8c.5-.6 1.2-.8 1.9-.5l4.6 2.2q.9.4.7 1.9c-.4 2.2-2.2 3.6-4.3 3.4A17.2 17.2 0 0 1 2.5 6.7a4 4 0 0 1 3.7-4.2q1.2-.2 1.6.7Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="5" rx="1"/><path d="M4 13v7q0 1 1 1h14q1 0 1-1v-7M12 8v13M12 8Q10 0 6 3C3 6 7 8 12 8Q14 0 18 3C21 6 17 8 12 8Z"/></symbol>
+  <symbol id="sky" viewBox="0 0 24 24"><path d="M6 14a5 5 0 1 1 8-5M9 1v1M2.6 3.6l1 1M1 10h1M15 4l1-1M7.5 21a4 4 0 0 1-.2-8A6 6 0 0 1 19 14a3.5 3.5 0 0 1 0 7Z"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3M10 8l5 3-5 3Z"/></symbol>
+  <symbol id="text" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M9 22h6"/></symbol>
+  <symbol id="wind" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M3 16h11a3 3 0 1 1-3 3"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C11 4 5 11 5 14a7 7 0 0 0 14 0C19 11 13 4 12 2Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+</defs></svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/logo.jpg" alt="Рекламное агентство Максимедиа" width="310" height="61"></a>
+    <nav id="nav" aria-label="Основное меню">
+      <a href="#services">Услуги</a><a href="#weather">Погода</a><a href="#offers">Скидки и акции</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="call" href="tel:+73466255009" aria-label="Позвонить 8 (3466) 255-009"><svg><use href="#phone"/></svg><span>8 (3466) 255-009</span></a>
+    <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg><use href="#bars"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="heading">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap intro">
+      <div class="place"><svg><use href="#pin"/></svg>Нижневартовск</div>
+      <h1 id="heading">Реклама на ТВ<br><span>и радио</span></h1>
+      <p>Создаём и размещаем рекламу в эфире<br class="wide"> Нижневартовска с 2004 года</p>
+      <div class="buttons">
+        <button class="btn primary" data-contact>Обсудить рекламу</button>
+        <a class="btn secondary" href="#services">Наши услуги</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap local">
+    <section id="weather">
+      <div class="weather-header"><h2><svg><use href="#sky"/></svg>Погода</h2><button id="motion" role="switch" aria-checked="false" aria-label="Анимация погоды и снега">Анимация</button></div>
+      <div class="panel forecast">
+        <div class="locality"><svg><use href="#pin"/></svg>Нижневартовск <span id="local-time"></span></div>
+        <div id="conditions" role="status">Загружаем прогноз…</div>
+        <div id="timeline" hidden>
+          <div class="switch"><button aria-pressed="true" data-view="hours">По часам</button><button aria-pressed="false" data-view="days">На 5 дней</button></div>
+          <ol id="periods"></ol>
+        </div>
+      </div>
+      <div class="attribution">
+        <button id="source">Данные MET Norway</button><span id="fresh"></span>
+      </div>
+    </section>
+    <section id="offers">
+      <h2><svg><use href="#gift"/></svg>Скидки и акции</h2>
+      <article class="panel promo">
+        <span class="soon">Скоро</span>
+        <h3>Скидки на билеты<br>в драмтеатр</h3>
+        <p>Условия акции появятся здесь</p>
+        <a class="btn light" href="https://dramydramy.ru/spektakli/" rel="noopener" target="_blank">Афиша театра</a>
+      </article>
+    </section>
+  </div>
+  <section class="wrap services" id="services">
+    <h2>Наши услуги</h2>
+    <div class="formats">
+      <article><svg><use href="#film"/></svg><h3>Видеоролики на ТВ</h3><p>Создадим ролик и разместим его на федеральных и местных телеканалах.</p></article>
+      <article><svg><use href="#text"/></svg><h3>Информационные блоки</h3><p>Покажем в телеэфире объявление о вакансиях, товарах или услугах.</p></article>
+      <article><svg><use href="#sound"/></svg><h3>Заставки с озвучкой</h3><p>Подготовим статичную заставку для ТВ и запишем голосовое сопровождение.</p></article>
+      <article><svg><use href="#mic"/></svg><h3>Реклама на радио</h3><p>Запишем аудиоролик о вашем бизнесе и разместим его в радиоэфире.</p></article>
+    </div>
+    <button class="btn primary" data-contact>Обсудить рекламу</button>
+  </section>
+</main>
+<footer id="contacts">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <div class="columns">
+      <div><h3><svg><use href="#phone"/></svg>Связаться с нами</h3><a href="tel:+73466255009">8 (3466) 255-009</a><br><a href="mailto:info@maksimedia.tv">info@maksimedia.tv</a></div>
+      <div><h3><svg><use href="#pin"/></svg>Офис в Нижневартовске</h3><a href="https://yandex.ru/maps/?text=Нижневартовск%20Пионерская%2012" target="_blank" rel="noopener">ул. Пионерская, 12</a><br>Офис 205, 2 этаж</div>
+      <div><h3><svg><use href="#clock"/></svg>График работы</h3>Пн–Пт с 9:00 до 18:00<br>Перерыв с 13:00 до 14:00<br>Сб и Вс — выходные</div>
+    </div>
+    <div class="bottom"><span>© Рекламное агентство «Максимедиа»</span><a class="demo-link" href="editor/">Деморедактор акции ↗</a><a href="https://максимедиа.рф/">максимедиа.рф</a></div>
+  </div>
+</footer>
+<dialog id="contact" aria-labelledby="contact-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="contact-title">Обсудить рекламу</h2>
+  <p>Расскажите, что хотите рекламировать и когда планируете выйти в эфир. Подберём формат и площадку.</p>
+  <a class="btn primary" href="tel:+73466255009"><svg><use href="#phone"/></svg>8 (3466) 255-009</a>
+  <a class="btn secondary" href="mailto:info@maksimedia.tv?subject=Размещение%20рекламы"><svg><use href="#mail"/></svg>info@maksimedia.tv</a>
+  <p class="hours">Пн–Пт с 9:00 до 18:00 по Нижневартовску<br>Перерыв с 13:00 до 14:00</p>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="about-title">О прогнозе</h2>
+  <p>Прогноз для Нижневартовска рассчитывает Норвежский метеорологический институт на основе модели ECMWF. Время местное.</p>
+  <p>Температура округлена до градуса. На следующие пять дней показана температура в полдень или в ближайший к нему час, для которого есть прогноз.</p>
+  <p>Данные <a href="https://api.met.no/doc/locationforecast/datamodel" target="_blank" rel="noopener">MET Norway</a> по лицензии <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY 4.0</a>. Описания переведены на русский язык.</p>
+  <a href="https://meteoinfo.ru/forecasts/russia/hanty-mansijskij-ar/niznevartovsk" target="_blank" rel="noopener">Сверить с Гидрометцентром России</a>
+</dialog>
+</body>
+</html>
