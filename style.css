@@ -221,11 +221,6 @@ dialog .btn{width:100%;margin-top:12px}
 
 .weather-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(18px,1.35vw,24px)}
 .weather-header h2{margin-bottom:0}
-#motion{position:relative;display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:650;color:#5d5156;min-height:32px}
-#motion:after{content:'';background:#92878c;width:34px;height:20px;border-radius:20px}
-#motion:before{content:'';position:absolute;right:17px;width:14px;height:14px;border-radius:50%;background:white;transition:transform .2s}
-#motion[aria-checked=true]:after{background:var(--wine)}
-#motion[aria-checked=true]:before{transform:translateX(14px)}
 .still .snow{display:none}
 .still .current *{animation:none!important}
 @media(min-width:711px) and (max-width:900px){
@@ -243,8 +238,8 @@ dialog .btn{width:100%;margin-top:12px}
   .forecast{height:305px}
 }
 
-/* The editor and the visitor page share the same responsive offer card. */
-#offers,.card-width{container-type:inline-size}
+/* Театральная викторина */
+#offers{scroll-margin-top:100px}
 .promo{
   min-height:max(316px,51cqw);height:auto;isolation:isolate;
   background-size:cover;background-position:57% center;
@@ -254,11 +249,9 @@ dialog .btn{width:100%;margin-top:12px}
   background:linear-gradient(90deg,#68000c90,#68000c40 45%,transparent 65%);
 }
 .promo>*{position:relative;max-width:53%;white-space:pre-line;overflow-wrap:anywhere}
-.promo h3{font-size:clamp(1.25rem,5.35cqw,2.3rem);max-width:54%}
+.promo h3{font-size:clamp(1.25rem,5.35cqw,2.3rem);max-width:54%;text-wrap:balance}
 .promo p{max-width:50%}
-.promo .light{padding:10px 16px;text-align:center;line-height:1.2}
-.promo.extended{background-color:#67000a;background-size:100% auto;background-position:right center}
-.promo.extended::before{background:linear-gradient(#67000a 1%,transparent 30% 70%,#67000a 99%),linear-gradient(90deg,#68000cb0,transparent 70%)}
+.promo .light{max-width:100%;padding:10px 16px;text-align:center;line-height:1.2}
 @container (max-width:510px){
   .promo{min-height:max(248px,61cqw);border-radius:18px;background-size:115% 100%;background-position:49% center}
   .promo h3{font-size:clamp(1.13rem,5.5cqw,1.56rem);margin-top:16px}

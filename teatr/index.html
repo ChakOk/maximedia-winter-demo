@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#300a16">
+<meta name="robots" content="noindex">
+<title>Тайна третьего звонка</title>
+<meta name="referrer" content="same-origin">
+<meta name="description" content="Театральный детектив из пяти сцен. Соберите подсказки и найдите пропавший колокольчик.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/theater.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="quiz.js"></script>
+</head>
+<body>
+<div id="demo">Репетиция · Игра без участия в розыгрыше</div>
+<main class="stage">
+  <div class="backdrop"></div>
+  <div class="wrap">
+    <header>
+      <svg viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 42h50M8 37h40M10 15h36L28 5zM13 18v16m10-16v16m10-16v16m10-16v16"/><circle cx="28" cy="11" r="1" fill="currentColor"/>
+      </svg>
+      <span id="theatre">Городской драматический театр Нижневартовска</span>
+      <button id="ruleBtn" aria-haspopup="dialog">Правила</button>
+    </header>
+    <div id="home">
+      <section id="intro">
+        <div class="kicker">Театральный детектив</div>
+        <h1 id="heading">Тайна третьего звонка</h1>
+        <p>За кулисами пропал колокольчик. Соберите по буквам слово, которое подскажет, где он спрятан.</p>
+        <button class="gold" id="start" disabled><span>Начать расследование</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <div id="schedule">Пять сцен · Можно сыграть несколько раз</div>
+      </section>
+      <div class="stub">
+        <div class="reward">
+          <svg viewBox="0 0 68 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+            <g transform="rotate(-16 34 31)"><path d="M6 13h56v11a7 7 0 0 0 0 14v12H6V38a7 7 0 0 0 0-14z"/><path stroke-dasharray="4 4" d="M46 15v34"/><path d="m26 20 3.7 7.5 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9-7.4 3.9 1.4-8.3-6-5.9 8.3-1.2z"/></g>
+          </svg>
+          <div><p>Приз в полной версии</p><h2 id="prize">Два билета в театр</h2></div>
+        </div>
+        <div class="rules"><b>Разгадайте 4 из 5 загадок</b><p>В полной версии за четыре или пять верных ответов вы получите номер. Победителя выберут случайно, когда игра завершится.</p></div>
+      </div>
+    </div>
+    <section id="play" hidden>
+      <div class="top"><span id="counter"></span><span id="score"></span></div>
+      <div id="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <article class="paper">
+        <div class="kicker" id="scene" tabindex="-1"></div>
+        <p id="story"></p><h2 id="question"></h2>
+        <div id="answers"></div>
+        <div id="feedback" aria-live="polite" hidden>
+          <b id="verdict"></b><p id="why"></p>
+          <div id="clues" aria-label="Собранные буквы"></div>
+          <button class="gold" id="next">Следующая сцена</button>
+        </div>
+      </article>
+    </section>
+    <section id="result" hidden>
+      <article class="paper">
+        <div id="resultLabel" class="kicker"></div>
+        <h2 id="outcome" tabindex="-1"></h2><p id="summary"></p>
+        <button id="again" class="gold">Сыграть снова</button>
+      </article>
+      <button class="link" id="back">К началу игры</button>
+    </section>
+    <footer>
+      <span>Для игры не нужны имя, телефон или почта.</span>
+      <a class="link" href="../#offers">← На сайт Максимедиа</a>
+    </footer>
+  </div>
+</main>
+<dialog id="rulesDialog" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">Правила игры</h2>
+  <p>В каждой из пяти сцен выберите один ответ из трёх. Все подсказки есть в самой истории.</p>
+  <p>Верный ответ открывает букву. Соберите хотя бы четыре, и суфлёр поможет восстановить слово. Если букв меньше, можно сыграть ещё раз.</p>
+  <p>В полной версии участники с четырьмя или пятью правильными ответами получают по одному номеру. После окончания игры случайно выбранный победитель получит оба билета. Скорость ответов на шансы не влияет.</p>
+  <p>Сейчас идёт репетиция. Номера не выдаются, билеты не разыгрываются.</p>
+  <form method="dialog"><button class="gold">Понятно</button></form>
+</dialog>
+</body>
+</html>

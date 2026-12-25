@@ -5,16 +5,16 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="Максимедиа · Новогодний сайт">
-  <meta property="og:description" content="Реклама на ТВ и радио, погода и акции в Нижневартовске. Демонстрационная версия.">
+  <meta property="og:description" content="Реклама на ТВ и радио, погода и театральная викторина в Нижневартовске. Демонстрационная версия.">
   <meta property="og:image" content="https://chakok.github.io/maximedia-winter-demo/assets/winter.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Максимедиа — реклама на ТВ и радио в Нижневартовске</title>
-  <meta name="description" content="Рекламное агентство «Максимедиа» в Нижневартовске. Видеоролики, объявления, заставки и реклама на радио. Погода в городе, скидки и акции.">
+  <meta name="description" content="Рекламное агентство «Максимедиа» в Нижневартовске. Видеоролики, объявления, заставки и реклама на радио. Погода в городе и театральная викторина.">
   <meta name="theme-color" content="#a00932">
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/winter.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=teatr1">
+  <script defer src="app.js?v=teatr1"></script>
   <script defer src="weather.js"></script>
   <script defer src="holidays.js"></script>
 </head>
@@ -39,7 +39,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/logo.jpg" alt="Рекламное агентство Максимедиа" width="310" height="61"></a>
     <nav id="nav" aria-label="Основное меню">
-      <a href="#services">Услуги</a><a href="#weather">Погода</a><a href="#offers">Скидки и акции</a><a href="#contacts">Контакты</a>
+      <a href="#services">Услуги</a><a href="#weather">Погода</a><a href="teatr/">Викторина</a><a href="#contacts">Контакты</a>
     </nav>
     <a class="call" href="tel:+73466255009" aria-label="Позвонить 8 (3466) 255-009"><svg><use href="#phone"/></svg><span>8 (3466) 255-009</span></a>
     <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg><use href="#bars"/></svg></button>
@@ -61,7 +61,7 @@
   </section>
   <div class="wrap local">
     <section id="weather">
-      <div class="weather-header"><h2><svg><use href="#sky"/></svg>Погода</h2><button id="motion" role="switch" aria-checked="false" aria-label="Анимация погоды и снега">Анимация</button></div>
+      <div class="weather-header"><h2><svg><use href="#sky"/></svg>Погода</h2></div>
       <div class="panel forecast">
         <div class="locality"><svg><use href="#pin"/></svg>Нижневартовск <span id="local-time"></span></div>
         <div id="conditions" role="status">Загружаем прогноз…</div>
@@ -75,12 +75,12 @@
       </div>
     </section>
     <section id="offers">
-      <h2><svg><use href="#gift"/></svg>Скидки и акции</h2>
+      <h2><svg aria-hidden="true"><use href="#gift"/></svg>Театральная викторина</h2>
       <article class="panel promo">
-        <span class="soon">Скоро</span>
-        <h3>Скидки на билеты<br>в драмтеатр</h3>
-        <p>Условия акции появятся здесь</p>
-        <a class="btn light" href="https://dramydramy.ru/spektakli/" rel="noopener" target="_blank">Афиша театра</a>
+        <span class="soon">Игра со зрителем</span>
+        <h3>Тайна третьего звонка</h3>
+        <p>Два билета в театр. Пять сцен и один победитель.</p>
+        <a class="btn light" href="teatr/">Пройти викторину</a>
       </article>
     </section>
   </div>
@@ -103,7 +103,7 @@
       <div><h3><svg><use href="#pin"/></svg>Офис в Нижневартовске</h3><a href="https://yandex.ru/maps/?text=Нижневартовск%20Пионерская%2012" target="_blank" rel="noopener">ул. Пионерская, 12</a><br>Офис 205, 2 этаж</div>
       <div><h3><svg><use href="#clock"/></svg>График работы</h3>Пн–Пт с 9:00 до 18:00<br>Перерыв с 13:00 до 14:00<br>Сб и Вс — выходные</div>
     </div>
-    <div class="bottom"><span>© Рекламное агентство «Максимедиа»</span><a class="demo-link" href="editor/">Деморедактор акции ↗</a><a href="https://максимедиа.рф/">максимедиа.рф</a></div>
+    <div class="bottom"><span>© Рекламное агентство «Максимедиа»</span><a href="https://максимедиа.рф/">максимедиа.рф</a></div>
   </div>
 </footer>
 <dialog id="contact" aria-labelledby="contact-title">

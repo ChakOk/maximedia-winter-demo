@@ -3,6 +3,8 @@
   const starts = Date.parse('2026-12-24T00:00:00+05:00');
   const ends = Date.parse('2027-01-11T00:00:00+05:00');
   if (Date.now() < starts || Date.now() >= ends) return;
+  // Возврат из игры ведёт сразу к карточке, без повторного объявления.
+  if (location.hash === '#offers' && document.referrer.startsWith(new URL('teatr/', document.baseURI).href)) return;
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
 
   const host = document.createElement('div');

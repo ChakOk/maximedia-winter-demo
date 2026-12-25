@@ -40,20 +40,10 @@ for (let i=0; i<52; i++) {
   snow.append(particle);
 }
 
-let motionOn = !reducedMotion.matches;
-try {
-  const saved = localStorage.getItem('nv-motion');
-  if (saved !== null) motionOn = saved === 'true';
-} catch {}
-function setMotion(value) {
-  motionOn = value;
-  document.documentElement.classList.toggle('moving',value);
-  document.documentElement.classList.toggle('still',!value);
-  $('#motion').setAttribute('aria-checked',value);
+function updateMotion(){
+  const enabled = document.documentElement.dataset.motion !== 'off' && !reducedMotion.matches;
+  document.documentElement.classList.toggle('moving',enabled);
+  document.documentElement.classList.toggle('still',!enabled);
 }
-setMotion(motionOn);
-reducedMotion.addEventListener('change', e => setMotion(!e.matches));
-$('#motion').onclick = () => {
-  setMotion(!motionOn);
-  try { localStorage.setItem('nv-motion',String(motionOn)); } catch {}
-};
+updateMotion();
+reducedMotion.addEventListener('change', updateMotion);
