@@ -2,82 +2,126 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#300a16">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08273a">
+<title>Секрет под ёлкой</title>
 <meta name="robots" content="noindex">
-<title>Тайна третьего звонка</title>
-<meta name="referrer" content="same-origin">
-<meta name="description" content="Театральный детектив из пяти сцен. Соберите подсказки и найдите пропавший колокольчик.">
+<meta name="description" content="Новогодняя викторина в Нижневартовске. Пять зимних загадок и подарок под ёлкой. Демо без выдачи призов.">
 <link rel="icon" href="../assets/icon.png">
-<link rel="preload" href="../assets/theater.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script defer src="quiz.js"></script>
+<link rel="stylesheet" href="style.css?v=elka1">
+<script defer src="quiz.js?v=elka1"></script>
 </head>
 <body>
-<div id="demo">Репетиция · Игра без участия в розыгрыше</div>
-<main class="stage">
-  <div class="backdrop"></div>
-  <div class="wrap">
-    <header>
-      <svg viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 42h50M8 37h40M10 15h36L28 5zM13 18v16m10-16v16m10-16v16m10-16v16"/><circle cx="28" cy="11" r="1" fill="currentColor"/>
-      </svg>
-      <span id="theatre">Городской драматический театр Нижневартовска</span>
-      <button id="ruleBtn" aria-haspopup="dialog">Правила</button>
-    </header>
-    <div id="home">
-      <section id="intro">
-        <div class="kicker">Театральный детектив</div>
-        <h1 id="heading">Тайна третьего звонка</h1>
-        <p>За кулисами пропал колокольчик. Соберите по буквам слово, которое подскажет, где он спрятан.</p>
-        <button class="gold" id="start" disabled><span>Начать расследование</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-        <div id="schedule">Пять сцен · Можно сыграть несколько раз</div>
-      </section>
-      <div class="stub">
-        <div class="reward">
-          <svg viewBox="0 0 68 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-            <g transform="rotate(-16 34 31)"><path d="M6 13h56v11a7 7 0 0 0 0 14v12H6V38a7 7 0 0 0 0-14z"/><path stroke-dasharray="4 4" d="M46 15v34"/><path d="m26 20 3.7 7.5 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9-7.4 3.9 1.4-8.3-6-5.9 8.3-1.2z"/></g>
-          </svg>
-          <div><p>Приз в полной версии</p><h2 id="prize">Два билета в театр</h2></div>
-        </div>
-        <div class="rules"><b>Разгадайте 4 из 5 загадок</b><p>В полной версии за четыре или пять верных ответов вы получите номер. Победителя выберут случайно, когда игра завершится.</p></div>
-      </div>
-    </div>
-    <section id="play" hidden>
-      <div class="top"><span id="counter"></span><span id="score"></span></div>
-      <div id="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <article class="paper">
-        <div class="kicker" id="scene" tabindex="-1"></div>
-        <p id="story"></p><h2 id="question"></h2>
-        <div id="answers"></div>
-        <div id="feedback" aria-live="polite" hidden>
-          <b id="verdict"></b><p id="why"></p>
-          <div id="clues" aria-label="Собранные буквы"></div>
-          <button class="gold" id="next">Следующая сцена</button>
-        </div>
-      </article>
-    </section>
-    <section id="result" hidden>
-      <article class="paper">
-        <div id="resultLabel" class="kicker"></div>
-        <h2 id="outcome" tabindex="-1"></h2><p id="summary"></p>
-        <button id="again" class="gold">Сыграть снова</button>
-      </article>
-      <button class="link" id="back">К началу игры</button>
-    </section>
-    <footer>
-      <span>Для игры не нужны имя, телефон или почта.</span>
-      <a class="link" href="../#offers">← На сайт Максимедиа</a>
-    </footer>
+<div id="demo" hidden>Демо · Сертификаты не выдаются</div>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
+      <path id="ray" d="M20 20V2m-5 5 5 5 5-5"/>
+      <use href="#ray" transform="rotate(60 20 20)"/><use href="#ray" transform="rotate(120 20 20)"/><use href="#ray" transform="rotate(180 20 20)"/><use href="#ray" transform="rotate(240 20 20)"/><use href="#ray" transform="rotate(300 20 20)"/>
+    </svg>
+    <span id="theatre"></span>
   </div>
+  <button class="ghost" id="ruleBtn" aria-haspopup="dialog">Правила</button>
+</header>
+<main>
+<section id="presentation">
+  <svg id="art" viewBox="0 0 500 390" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop stop-color="#ffdc8a" stop-opacity=".85"/><stop offset="1" stop-color="#ffce76" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fir" x2="0.35" y2="1"><stop stop-color="#51b8ab"/><stop offset=".56" stop-color="#137370"/><stop offset="1" stop-color="#073841"/></linearGradient>
+      <linearGradient id="red" x2=".95" y2=".45"><stop stop-color="#b41026"/><stop offset=".32" stop-color="#fa4e39"/><stop offset=".66" stop-color="#db211f"/><stop offset="1" stop-color="#971327"/></linearGradient>
+      <linearGradient id="gold"><stop stop-color="#f0a330"/><stop offset=".35" stop-color="#ffebaa"/><stop offset=".72" stop-color="#ffc043"/><stop offset=".93" stop-color="#ffe486"/><stop offset="1" stop-color="#cb711e"/></linearGradient>
+      <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fffcec"/><stop offset="1" stop-color="#6cbdcb"/></linearGradient>
+      <path id="star" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12" fill="#ffe895"/>
+      <g id="tree">
+        <path d="M0 0Q-9 42-36 77L-23 74Q-34 103-58 126L-33 119Q-49 154-79 177Q0 208 79 177Q49 154 33 119L58 126Q34 103 23 74L36 77Q9 42 0 0" fill="url(#fir)"/>
+        <path d="M0 0Q-8 39-35 77Q-17 73 0 62Q21 77 36 77Q15 52 0 0M-22 80Q-40 112-58 126Q-38 123-25 112Q-48 162-79 177Q-44 172-26 149Q-14 145 0 129Q20 159 50 156Q35 146 23 122Q0 141-22 125L-5 89Q-19 108-36 112Z" fill="url(#ice)" opacity=".92"/>
+        <path d="M-23 85Q10 100 32 75M-43 131Q6 157 45 119" fill="none" stroke="#f6c766" stroke-width="1.6"/>
+        <path d="M-20 87L-3 91 14 88 30 77M-41 133L-19 141 6 143 28 134 45 119" stroke="#ffdb6b" stroke-width="7" stroke-dasharray=".1 17" stroke-linecap="round" fill="none"/>
+        <g fill="#e84437"><circle cx="-24" cy="111" r="6"/><circle cx="23" cy="100" r="5"/><circle cx="4" cy="165" r="6"/><circle cx="-42" cy="159" r="5"/></g>
+        <use href="#star"/>
+      </g>
+      <pattern id="print" width="46" height="42" patternUnits="userSpaceOnUse"><use href="#star" transform="translate(12 10) scale(.5)"/><circle cx="33" cy="31" r="2" fill="#fff3ac"/></pattern>
+    </defs>
+    <circle cx="250" cy="200" r="189" fill="url(#glow)" opacity=".48"/>
+    <g id="snow" fill="#efffff"></g>
+    <use href="#star" x="226" y="51"/><use href="#star" x="309" y="85"/><use href="#star" x="68" y="153"/>
+    <use href="#tree" transform="translate(125 86) scale(1.14)"/><use href="#tree" transform="translate(380 39) scale(1.38)"/>
+    <use href="#tree" transform="translate(65 192) scale(.61)"/><use href="#tree" transform="translate(437 175) scale(.72)"/>
+    <path d="M16 299Q66 283 130 300Q290 238 476 301Q511 325 398 338Q362 381 191 358Q61 369 62 336Q-6 332 16 299" fill="url(#ice)"/>
+    <ellipse cx="249" cy="325" rx="131" ry="15" fill="#18546e" opacity=".29"/>
+    <g id="parcel">
+      <ellipse cx="250" cy="200" rx="100" ry="15" fill="#721325"/>
+      <g id="surprise">
+        <circle cx="250" cy="189" r="137" fill="url(#glow)"/>
+        <use href="#star" x="178" y="157"/><use href="#star" x="332" y="124"/>
+        <path id="winStar" d="M250 104L271 149 322 155 284 191 294 242 250 217 206 242 216 191 178 155 229 149Z" fill="url(#gold)" stroke="#fff0b7" stroke-width="4"/>
+        <g id="snowCrystal" transform="translate(250 174) scale(3.2) translate(-20 -20)" stroke="#efffff" stroke-width="2.7" stroke-linecap="round" fill="none">
+          <use href="#ray"/><use href="#ray" transform="rotate(60 20 20)"/><use href="#ray" transform="rotate(120 20 20)"/><use href="#ray" transform="rotate(180 20 20)"/><use href="#ray" transform="rotate(240 20 20)"/><use href="#ray" transform="rotate(300 20 20)"/>
+        </g>
+      </g>
+      <rect x="150" y="199" width="200" height="128" rx="9" fill="url(#red)"/>
+      <rect x="150" y="207" width="200" height="120" rx="8" fill="url(#print)" opacity=".76"/>
+      <rect x="230" y="199" width="40" height="128" fill="url(#gold)"/>
+      <g id="lid">
+        <rect x="150" y="216" width="200" height="17" fill="#56172a" opacity=".38"/>
+        <path d="M248 188C162 195 131 138 166 119C207 96 234 155 248 188M252 188C338 195 369 138 334 119C293 96 266 155 252 188" fill="url(#gold)" stroke="#ffdd86" stroke-width="3"/>
+        <path d="M240 181C175 179 158 145 176 135C196 123 217 153 240 181M260 181C325 179 342 145 324 135C304 123 283 153 260 181" fill="#b85018"/>
+        <rect x="140" y="186" width="220" height="38" rx="7" fill="url(#red)" stroke="#ff8261" stroke-width="2"/>
+        <rect x="226" y="186" width="48" height="39" fill="url(#gold)"/>
+        <path d="M249 180Q202 190 185 223L208 215 214 231Q225 202 250 194Q286 203 295 235L302 213 323 221Q301 184 249 180" fill="url(#gold)"/>
+        <rect x="229" y="165" width="42" height="33" rx="13" fill="url(#gold)" stroke="#ffc555"/>
+      </g>
+    </g>
+  </svg>
+  <div id="intro">
+    <p class="overline">Новогодняя викторина</p>
+    <h1 id="heading">Секрет под ёлкой</h1>
+    <p class="lead">Каждый день разыгрываем <strong>два сертификата в драмтеатр</strong>. Ответьте верно хотя бы на четыре вопроса из пяти и откройте подарок.</p>
+    <button class="cta" id="start" disabled>Начать игру <span aria-hidden="true">→</span></button>
+    <p class="note">Одна попытка в день. Новый день начинается в 00:00 по Нижневартовску.</p>
+  </div>
+  <div id="result" hidden aria-live="polite">
+    <p class="overline" id="resultLabel"></p>
+    <h2 id="outcome"></h2>
+    <p class="lead" id="description"></p>
+    <button class="cta" id="openGift" hidden>Открыть подарок</button>
+    <div id="reset" hidden>До следующей попытки <time id="clock" role="timer"></time>В полночь по Нижневартовску игра начнётся заново.</div>
+  </div>
+</section>
+<section id="play" hidden>
+  <div class="row"><span id="counter"></span><span id="score"></span></div>
+  <div id="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <article class="paper">
+    <div class="overline" id="scene"></div>
+    <p id="story"></p>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="answers"></div>
+    <div id="feedback" aria-live="polite" hidden>
+      <b id="verdict"></b><p id="why"></p>
+      <button class="cta" id="next">Следующий вопрос</button>
+    </div>
+  </article>
+</section>
+<div id="message" role="alert" hidden><span></span> <button id="retry">Обновить</button></div>
+<section id="awards" class="paper" hidden>
+  <h2>Мои сертификаты</h2>
+  <div id="prizes"></div>
+  <p id="pickup"></p>
+</section>
 </main>
+<footer><span id="schedule" class="fine"></span><a href="../#offers">← На зимний сайт</a></footer>
+</div>
 <dialog id="rulesDialog" aria-labelledby="rulesTitle">
   <h2 id="rulesTitle">Правила игры</h2>
-  <p>В каждой из пяти сцен выберите один ответ из трёх. Все подсказки есть в самой истории.</p>
-  <p>Верный ответ открывает букву. Соберите хотя бы четыре, и суфлёр поможет восстановить слово. Если букв меньше, можно сыграть ещё раз.</p>
-  <p>В полной версии участники с четырьмя или пятью правильными ответами получают по одному номеру. После окончания игры случайно выбранный победитель получит оба билета. Скорость ответов на шансы не влияет.</p>
-  <p>Сейчас идёт репетиция. Номера не выдаются, билеты не разыгрываются.</p>
-  <form method="dialog"><button class="gold">Понятно</button></form>
+  <ol>
+    <li>Одна попытка в день в этом браузере. В полночь по Нижневартовску начинается новая игра. Успейте открыть подарок до полуночи.</li>
+    <li>За четыре или пять правильных ответов вы сможете открыть один подарок. Приз выпадает случайно.</li>
+    <li>В день разыгрываем два сертификата в драмтеатр, по одному на победителя. После двух выигрышей следующий сертификат можно выиграть с нового дня.</li>
+    <li id="condition"></li>
+  </ol>
+  <button class="cta">Понятно</button>
 </dialog>
 </body>
 </html>
