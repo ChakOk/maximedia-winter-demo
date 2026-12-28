@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Зимняя викторина</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;color:#f6fcff;background:#0a1e35;font:16px/1.4 system-ui,sans-serif}
+body{min-height:100vh;display:grid;isolation:isolate;position:relative;
+  background:radial-gradient(ellipse at 98% 62%,#39ccb34f,transparent 58%),linear-gradient(160deg,#10294c 18%,#185171 78%,#123c53)}
+.art{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main{width:min(100%,560px);margin:auto;text-align:center;padding:22px clamp(15px,5vw,32px) 36px;overflow-wrap:anywhere}
+main{min-width:0}
+[hidden]{display:none!important}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1,h2{font:700 clamp(28px,6.6vw,39px)/1.08 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(21px,5.3vw,30px)}
+p{margin:13px auto 0;max-width:38ch;color:#e3f2fa;font-size:clamp(14px,3.8vw,16px)}
+.kicker{color:#90f4df;font-weight:750;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 auto 10px}
+.fine{font-size:13px;color:#c5e1f3}
+button{font:inherit;cursor:pointer;color:inherit;border:0;touch-action:manipulation;overflow-wrap:anywhere;transition:background .15s,transform .15s}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.cta{display:block;width:min(100%,300px);margin:21px auto 0;border-radius:15px;min-height:50px;background:#ffdc89;color:#172541;font-weight:750;padding:12px 18px;box-shadow:0 4px 0 #d99549}
+.cta:active{transform:translateY(3px);box-shadow:none}
+.meter{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:#d9ecff}
+progress{display:block;width:100%;height:5px;border:0;appearance:none;margin:10px 0 20px;accent-color:#7af3da}
+progress,progress::-webkit-progress-bar{background:#ffffff26;border-radius:10px}
+progress::-webkit-progress-value{background:#7af3da;border-radius:10px}
+#answers{display:grid;gap:8px;margin:17px auto 0}
+.option{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 13px;border:1px solid #9dcced63;
+  background:#102f51e6;min-height:49px;font-weight:600;font-size:15px;border-radius:14px}
+.option span{display:grid;place-items:center;flex:none;width:26px;height:26px;background:#ffffff1a;border-radius:50%;font-size:13px}
+.option:disabled{opacity:1;cursor:default}
+.option.right{background:#15584e;border-color:#76edc6}
+.option.wrong{background:#763544;border-color:#ffaba2}
+#feedback{font-size:14px;font-weight:650;margin-top:12px}
+#next{margin-top:12px;min-height:44px;padding:9px}
+@media(hover:hover){.option:enabled:hover{background:#28577f}.cta:hover{background:#ffebb4}}
+.gift{width:126px;display:block;margin:0 auto 6px;filter:drop-shadow(0 10px 12px #06173366)}
+#lid{transform-origin:75px 54px}
+#open.opening #lid{animation:lift .55s both}
+#open.opening #rays{animation:glow .55s both}
+#open{display:block;cursor:pointer;background:transparent;margin:0 auto;padding:0}
+#open .cta{display:inline-block;width:auto;margin-top:0;padding-inline:30px}
+.medal{display:block;margin:0 auto 12px;width:100px}
+#badge{width:94px;filter:drop-shadow(0 8px 12px #041c3666)}
+#promo{display:block;width:fit-content;max-width:100%;margin:16px auto 8px;padding:12px 18px;font:700 22px/1.3 monospace;
+  letter-spacing:.03em;border:2px dashed #ffdc89;border-radius:12px;background:#102f51;color:#ffdc89;user-select:all;cursor:text}
+#tomorrow{margin-top:24px;color:#90f4df;font-weight:650}
+#outcome:focus,#question:focus{outline:none}
+@keyframes lift{30%{transform:rotate(5deg)}100%{transform:translate(15px,-47px) rotate(15deg);opacity:0}}
+@keyframes glow{from{opacity:0}to{opacity:1}}
+@keyframes appear{from{opacity:.4;transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:appear .24s ease-out}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="art" viewBox="0 0 560 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <path id="pine" d="M0 0L-8 22H-4L-13 38H-8L-19 57H19L8 38H13L4 22H8Z"/>
+    <pattern id="stars" width="157" height="126" patternUnits="userSpaceOnUse" fill="#c6f4ff">
+      <circle cx="23" cy="14" r="1.3"/><circle cx="121" cy="42" r="1"/><circle cx="51" cy="91" r=".8"/>
+      <path d="M95 88l1.2 4.8L101 94l-4.8 1.2L95 100l-1.2-4.8L89 94l4.8-1.2z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#stars)" opacity=".42" d="M0 0h560v512H0z"/>
+  <path fill="#acefff" opacity=".14" d="M0 383Q142 492 560 396V520H0z"/>
+  <path fill="#164164" d="M0 422Q284 519 560 420V520H0z"/>
+  <g fill="#164164"><use href="#pine" x="143" y="414"/><use href="#pine" x="380" y="435"/><use href="#pine" x="402" y="416"/></g>
+  <path fill="#0c2847" d="M0 419Q330 545 560 434V520H0z"/>
+  <g fill="#0c2847"><use href="#pine" transform="translate(88 342) scale(2.4)"/><use href="#pine" transform="translate(115 391) scale(1.5)"/><use href="#pine" transform="translate(455 358) scale(2)"/><use href="#pine" transform="translate(485 302) scale(3)"/></g>
+  <path fill="#bbf5ff" d="M0 472Q82 440 250 497Q440 454 560 479V520H0z"/>
+  <path fill="#77bcd9" d="M0 500Q180 467 383 520H0z"/>
+</svg>
+<main>
+  <section id="intro">
+    <svg class="medal" viewBox="0 0 110 88" aria-hidden="true">
+      <circle cx="54" cy="43" r="37" fill="#ffdd8a"/><circle cx="41" cy="33" r="31" fill="#163a5a"/>
+      <path fill="#fff5ce" d="M39 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5zm-18 37 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM88 7l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+    </svg>
+    <p class="kicker" id="count"></p>
+    <h1 id="title"></h1>
+    <p id="rules"></p>
+    <p class="fine" id="description"></p>
+    <p class="fine" id="limit" hidden>Одна попытка в день в этом браузере.</p>
+    <button class="cta" id="start" disabled>Начать игру</button>
+  </section>
+  <section id="round" hidden>
+    <div class="meter"><span id="step"></span><span id="score"></span></div>
+    <progress id="progress" aria-label="Пройдено вопросов"></progress>
+    <h2 tabindex="-1" id="question"></h2>
+    <div id="answers"></div>
+    <p role="status" id="feedback"></p>
+    <button class="cta" id="next" hidden>Дальше</button>
+  </section>
+  <section id="finish" hidden>
+    <p class="kicker" id="result"></p>
+    <div id="reward" hidden>
+      <svg class="medal" id="badge" viewBox="0 0 120 130" aria-hidden="true">
+        <path fill="#f25769" d="M37 69l-18 58 22-10 12 13 14-50zm46 0 18 58-22-10-12 13L53 80z"/>
+        <circle cx="60" cy="54" r="52" fill="#ffc15d" stroke="#ffe8b3" stroke-width="3"/>
+        <circle cx="60" cy="54" r="43" fill="#125271" stroke="#ab6728" stroke-width="2"/>
+        <path fill="#daffff" d="M22 73l20-27 9 10 18-21 29 38a43 43 0 0 1-76 0"/>
+        <path fill="#53b9b4" d="M22 73l14-18 6 6 6-7 9 11 12-15 9 7 3-6 17 22a43 43 0 0 1-76 0"/>
+        <path fill="#ffdf90" d="M51 17l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM79 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+      </svg>
+    </div>
+    <h2 id="outcome" tabindex="-1"></h2>
+    <button id="open" hidden>
+      <svg class="gift" viewBox="0 0 150 142" aria-hidden="true">
+        <path id="rays" fill="#ffe89b" opacity="0" d="M75 5l8 29 24-21-9 29 40-7-34 34H40L12 31l36 9-9-33 25 25z"/>
+        <rect x="22" y="55" width="106" height="74" rx="8" fill="#d53d58"/>
+        <path fill="#9e233f" d="M22 64h106v12H22z"/><path fill="#ffc461" d="M63 64h24v65H63z"/>
+        <g id="lid"><path fill="none" stroke="#ffda79" stroke-width="9" d="M75 45C18 51 35-6 61 19Q71 28 75 45C132 51 115-6 89 19Q79 28 75 45"/>
+          <rect x="15" y="41" width="120" height="25" rx="6" fill="#ff5c69"/><path fill="#ffe490" d="M62 41h26v25H62z"/></g>
+      </svg>
+      <span class="cta">Открыть подарок</span>
+    </button>
+    <p id="message" aria-live="polite"></p>
+    <code id="promo" hidden tabindex="0" aria-label="Ваш промокод"></code>
+    <p class="fine" id="tomorrow" hidden>Следующая попытка завтра, после 00:00 по Нижневартовску.</p>
+  </section>
+</main>
+<script type="application/json" id="qr-inline-quiz-v1">null</script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  let game = JSON.parse($('qr-inline-quiz-v1').textContent);
+  const hosted = game === null;
+  // Этот декодер встраивается и в конструктор, и в статическую страницу.
+async function decodeDailyQuiz(payload){
+  if(!/^[A-Za-z0-9_-]{1,2048}$/.test(payload))throw Error('Проверьте ссылку на игру.');
+  const bytes=Uint8Array.from(atob(payload.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+  const reader=stream.getReader();
+  const chunks=[];
+  let size=0;
+  for(;;){
+    const {value,done}=await reader.read();
+    if(done)break;
+    if((size+=value.length)>65536){
+      await reader.cancel();
+      throw Error('Превышен размер игры.');
+    }
+    chunks.push(value);
+  }
+  const g=JSON.parse(await new Blob(chunks).text());
+  const str=(s,max)=>typeof s==='string'&&s.length<=max;
+  if(!str(g.id,32)||!/^[a-f0-9]{24}$/.test(g.id)||!str(g.title,90)||!str(g.prize,160)||
+     typeof g.prizes!=='boolean'||!Number.isInteger(g.chance)||g.chance<0||g.chance>100||
+     !Array.isArray(g.codes)||!g.codes.every(c=>str(c,100))||
+     !Array.isArray(g.questions)||!g.questions.length||!g.questions.every(q=>
+       str(q.text,280)&&Array.isArray(q.answers)&&q.answers.length>=2&&q.answers.length<=4&&
+       q.answers.every(a=>str(a,120))&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.answers.length)){
+    throw Error('Проверьте настройки игры.');
+  }
+  return g;
+}
+  if(hosted){
+    try {
+      if(!location.hash.startsWith('#v1.'))throw Error();
+      game = await decodeDailyQuiz(location.hash.slice(4));
+    }catch{
+      $('title').textContent='Зимняя викторина';
+      $('rules').textContent='Откройте игру по кнопке «Начать игру» на сайте Максимедиа в актуальной версии браузера.';
+      $('start').hidden=true;
+      return;
+    }
+    $('limit').hidden=false;
+    addEventListener('hashchange',()=>location.reload());
+  }
+  const total = game.questions.length, need = Math.floor(total / 2) + 1;
+  const codes = [...new Set((game.codes || []).map(code => code.trim()).filter(Boolean))];
+  const wishes = ['Пусть этой зимой будет больше тёплых встреч!', 'Пусть каждый день приносит повод улыбнуться!', 'Пусть в новом году сбудется ваша заветная мечта!'];
+  const today = () => new Date(Date.now() + 5 * 3600000).toISOString().slice(0,10);
+  const key = 'qr-inline-quiz:' + location.pathname + ':' + (game.id || 'winter');
+  // В изолированном виджете браузер запрещает хранилище. Тогда состояние живёт до перезагрузки.
+  let memory = {used:[]};
+  function unavailable(){
+    screen('intro');
+    $('rules').textContent='Не удаётся сохранить попытку. Откройте игру в браузере с доступным хранилищем сайта.';
+    $('start').hidden=true;
+    $('limit').hidden=true;
+    $('description').hidden=true;
+  }
+  function read(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if(Array.isArray(saved?.used)) memory = saved;
+    } catch { if(hosted){ unavailable();return null; } }
+    return memory;
+  }
+  function save(state){
+    memory = state;
+    try { localStorage.setItem(key,JSON.stringify(state)); } catch {
+      if(hosted){ unavailable();return false; }
+    }
+    return true;
+  }
+  let attempt;
+  let index = 0, score = 0, phase = 'intro';
+  document.title = $('title').textContent = game.title;
+  const noun = {one:'вопрос',few:'вопроса',many:'вопросов'}[new Intl.PluralRules('ru').select(total)];
+  $('count').textContent = 'Викторина · ' + total + ' ' + noun;
+  $('rules').textContent = 'Чтобы открыть подарок, ответьте верно минимум на ' + need + ' из ' + total + '.';
+  $('description').textContent = game.prize;
+  $('description').hidden = !game.prize;
+  $('progress').max = total;
+  $('start').disabled = false;
+
+  function screen(id){
+    for(const name of ['intro','round','finish']) $(name).hidden = name !== id;
+  }
+  function restore(){
+    attempt = read();
+    if(!attempt)return;
+    if(attempt.day !== today()){
+      screen('intro');
+      phase = 'intro';
+      return;
+    }
+    score = attempt.score;
+    index = attempt.next;
+    if(index >= total || attempt.total !== total || attempt.award){
+      showResult();
+    }else{
+      screen('round');
+      showQuestion();
+    }
+  }
+  function current(){
+    const saved = read();
+    if(!saved)return false;
+    if(saved.day !== today() || saved.next !== index || saved.award || saved.total !== total){
+      restore();
+      return false;
+    }
+    return true;
+  }
+
+  function showQuestion(){
+    const q = game.questions[index];
+    phase = 'question';
+    $('step').textContent = 'Вопрос ' + (index + 1) + ' из ' + total;
+    $('score').textContent = 'Верно · ' + score;
+    $('progress').value = index;
+    $('question').textContent = q.text;
+    $('answers').replaceChildren();
+    $('feedback').textContent = '';
+    $('next').hidden = true;
+    const order = q.answers.map((_, i) => i);
+    for(let i = order.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    order.forEach((value, i) => {
+      const option = document.createElement('button');
+      option.className = 'option';
+      const label = document.createElement('span');
+      label.textContent = 'АБВГ'[i];
+      option.append(label, document.createTextNode(q.answers[value]));
+      option.onclick = () => {
+        if(phase !== 'question' || !current()) return;
+        phase = 'answered';
+        const right = value === q.correct;
+        if(right) score++;
+        attempt.score = score;
+        attempt.next = index + 1;
+        if(!save(attempt))return;
+        const buttons = $('answers').children;
+        for(const button of buttons) button.disabled = true;
+        buttons[order.indexOf(q.correct)]?.classList.add('right');
+        if(!right) option.classList.add('wrong');
+        $('feedback').textContent = right ? 'Верно!' : 'Правильный ответ — ' + q.answers[q.correct];
+        $('score').textContent = 'Верно · ' + score;
+        $('progress').value = index + 1;
+        $('next').textContent = index + 1 === total ? 'Узнать результат' : 'Дальше';
+        $('next').hidden = false;
+        $('next').focus({preventScroll:true});
+        if($('next').getBoundingClientRect().bottom > innerHeight) window.scrollTo(0,document.body.scrollHeight);
+      };
+      $('answers').append(option);
+    });
+    window.scrollTo(0,0);
+    $('question').focus({preventScroll:true});
+  }
+  $('start').onclick = () => {
+    if(phase !== 'intro') return;
+    const saved = read();
+    if(!saved)return;
+    if(saved.day !== today() && !save({day:today(),next:0,score:0,total,used:saved.used}))return;
+    restore();
+  };
+  $('next').onclick = () => {
+    if(phase !== 'answered') return;
+    restore();
+  };
+  function showResult(){
+    const {award} = attempt;
+    const passed = attempt.total === total && score >= need;
+    phase = passed && !award ? 'gift' : 'done';
+    screen('finish');
+    $('result').textContent = 'Верно · ' + score + ' из ' + attempt.total;
+    $('outcome').textContent = award ? (award.code ? 'Вы выиграли!' : 'Ваше пожелание') :
+      passed ? 'Что внутри?' : 'Спасибо за игру!';
+    $('reward').hidden = !award?.code;
+    $('message').textContent = award ? (award.code ? 'Ваш промокод' : award.wish) :
+      passed || attempt.total !== total ? '' : 'Чтобы открыть подарок, нужно ответить верно хотя бы на ' + need + ' из ' + total + '.';
+    $('promo').textContent = award?.code || '';
+    $('promo').hidden = !award?.code;
+    $('open').hidden = phase !== 'gift';
+    $('open').disabled = false;
+    $('open').classList.remove('opening');
+    $('tomorrow').hidden = phase !== 'done';
+    window.scrollTo(0,0);
+    $('outcome').focus({preventScroll:true});
+  }
+  $('open').onclick = () => {
+    if(phase !== 'gift' || !current()) return;
+    phase = 'opening';
+    $('open').disabled = true;
+    $('open').classList.add('opening');
+    const available = codes.filter(code => !attempt.used.includes(code));
+    const win = game.prizes && available.length > 0 && Math.random() * 100 < Number(game.chance);
+    if(win){
+      const code = available[Math.floor(Math.random() * available.length)];
+      attempt.used.push(code);
+      attempt.award = {code};
+    }else{
+      attempt.award = {wish:wishes[Math.floor(Math.random() * wishes.length)]};
+    }
+    if(!save(attempt))return;
+    setTimeout(restore, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550);
+  };
+  function checkDate(){
+    if(phase !== 'intro' && attempt && attempt.day !== today()) restore();
+  }
+  addEventListener('storage',e=>{ if(e.key === key) restore(); });
+  addEventListener('pageshow',e=>{ if(e.persisted)restore();else checkDate(); });
+  document.addEventListener('visibilitychange',checkDate);
+  setInterval(checkDate,15000);
+  restore();
+})();
+</script>
+</body>
+</html>
