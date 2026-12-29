@@ -22,7 +22,7 @@ test('Шаблон SQLite соответствует схеме и не соде
   const template = new DatabaseSync(new URL('../server/quiz-template.sqlite', import.meta.url), {readOnly:true});
   const expected = new DatabaseSync(':memory:');
   expected.exec(readFileSync(new URL('../server/schema.sql', import.meta.url), 'utf8'));
-  const schema = 'SELECT name, sql FROM sqlite_schema ORDER BY name';
+  const schema = "SELECT name, replace(sql, char(13), '') AS sql FROM sqlite_schema ORDER BY name";
   assert.deepEqual(template.prepare(schema).all(), expected.prepare(schema).all());
   for (const table of ['settings', 'rounds', 'gifts']) {
     assert.equal(template.prepare('SELECT count(*) AS n FROM ' + table).get().n, 0);
