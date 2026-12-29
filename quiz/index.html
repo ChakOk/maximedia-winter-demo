@@ -76,7 +76,7 @@ progress::-webkit-progress-value{background:#7af3da;border-radius:10px}
   <path fill="#bbf5ff" d="M0 472Q82 440 250 497Q440 454 560 479V520H0z"/>
   <path fill="#77bcd9" d="M0 500Q180 467 383 520H0z"/>
 </svg>
-<main>
+<main hidden>
   <section id="intro">
     <svg class="medal" viewBox="0 0 110 88" aria-hidden="true">
       <circle cx="54" cy="43" r="37" fill="#ffdd8a"/><circle cx="41" cy="33" r="31" fill="#163a5a"/>
@@ -168,11 +168,18 @@ async function decodeDailyQuiz(payload){
       $('title').textContent='Зимняя викторина';
       $('rules').textContent='Откройте игру по кнопке «Начать игру» на сайте Максимедиа в актуальной версии браузера.';
       $('start').hidden=true;
+      document.querySelector('main').hidden=false;
+      return;
+    }
+    // Ссылка из опубликованной карточки qr.telegazeta.ru/maksimedia.
+    if(game.id === '9a90442654cba3faaece86d9'){
+      location.replace('../teatr/');
       return;
     }
     $('limit').hidden=false;
     addEventListener('hashchange',()=>location.reload());
   }
+  document.querySelector('main').hidden=false;
   const total = game.questions.length, need = Math.floor(total / 2) + 1;
   const codes = [...new Set((game.codes || []).map(code => code.trim()).filter(Boolean))];
   const wishes = ['Пусть этой зимой будет больше тёплых встреч!', 'Пусть каждый день приносит повод улыбнуться!', 'Пусть в новом году сбудется ваша заветная мечта!'];
