@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Выдача сертификатов · Максимедиа</title>
+  <link rel="stylesheet" href="/teatr/style.css">
+  <script defer src="office.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <form class="paper office" autocomplete="off">
+      <p class="overline">Максимедиа</p>
+      <h1>Выдача сертификатов</h1>
+      <label>Ключ менеджера<input type="password" id="key" required autocomplete="off" spellcheck="false"></label>
+      <label>Секретный код игрока<input id="code" required placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="32" spellcheck="false"></label>
+      <button class="cta" id="check">Проверить код</button>
+      <p role="status" id="status"></p>
+      <button type="button" class="cta" id="redeem" hidden>Подтвердить выдачу</button>
+    </form>
+  </main>
+</body>
+</html>

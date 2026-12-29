@@ -26,10 +26,15 @@ button:disabled{cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid #ffc254;outline-offset:4px}
 h1,h2,p{margin:0}
 h1,h2{font:780 2.45rem/1.13 var(--serif);letter-spacing:-.043em;text-wrap:balance}
-#demo{background:#ffdf9a;color:#41232a;padding:7px 12px;text-align:center;font-size:.81rem;font-weight:800}
 .wrap{max-width:1160px;margin:auto;padding:0 clamp(20px,5vw,68px) 25px}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:27px 0 20px;border-bottom:1px solid #a1e2fb38}
+header{padding:23px 0 19px;border-bottom:1px solid #a1e2fb38;display:grid;grid-template-columns:1fr auto 1fr}
+.tabs{display:flex;align-items:center;background:#041e2e8c;border:1px solid #bbe8ff36;padding:4px;border-radius:32px}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 24px;font-weight:800;font-size:.95rem;text-decoration:none;line-height:1.35;border-radius:30px}
+.tabs a:not([aria-current]):hover{background:#ffffff14}
+.tabs a[aria-current]{background:var(--cream);color:var(--navy)}
+.tabs svg{width:20px;height:20px}
+#ruleBtn{justify-self:end}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.28;font-size:.97rem;max-width:24em}
 .brand svg{color:var(--gold);width:40px;height:40px;flex:none}
 .ghost,footer a{border:1px solid #bbe8ff70;border-radius:30px;padding:10px 18px;font-size:.92rem;font-weight:750;text-decoration:none}
@@ -63,6 +68,7 @@ h1,#outcome{font-size:clamp(2.75rem,5.5vw,4.55rem);max-width:10.4em}
 .paper .overline{color:#ab3026;font-weight:810;margin-bottom:12px}
 #story{font-size:1.125rem;line-height:1.5}
 #question{font:800 clamp(1.45rem,3vw,1.9rem)/1.3 'Manrope Variable',system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 23px}
+#question:focus{outline:none}
 #answers{display:grid;gap:12px}
 #answers button{display:flex;min-height:56px;font-size:1.125rem;align-items:center;gap:14px;background:#fffdf8;padding:11px 15px;border-radius:13px;border:1px solid #c5c6bc;font-weight:750;text-align:left;line-height:1.38}
 #answers button span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:#eef0e9;font-size:.9em}
@@ -78,11 +84,28 @@ footer{padding-top:20px;border-top:1px solid #a1e2fb38;flex-wrap:wrap}
 footer a{flex:none}
 #message{padding:14px 0;color:var(--gold)}
 #message button{font-weight:800;text-decoration:underline;margin-left:10px}
-#awards{max-width:640px;margin:0 auto 30px}
-#awards h2{font-size:1.65rem}
-#awards article{padding:16px 0;border-bottom:1px dashed #c3b087}
-#awards code{display:block;font:bold clamp(.98rem,3.2vw,1.45rem)/1.8 monospace;letter-spacing:.02em;user-select:all;overflow-wrap:anywhere}
-#pickup{white-space:pre-line;margin-top:16px}
+#awards,.office{max-width:640px;margin:clamp(28px,6vh,60px) auto}
+#awards h2,.office h1{font-size:clamp(1.95rem,5vw,2.6rem);margin-bottom:24px;max-width:none}
+#empty{text-align:center;font-size:1.1rem}
+#empty a{margin-top:20px;text-decoration:none}
+#prizes{display:grid;gap:18px}
+.giftCard{position:relative;overflow:hidden;font-size:1.08rem;line-height:1.5}
+.giftCard::before{content:'❄';position:absolute;right:6px;top:-38px;font:120px/1.2 Georgia,serif;color:#27728c18;pointer-events:none}
+.giftCard time,.keyLabel{display:block;font-weight:800;font-size:.92rem;color:#255a71}
+.giftCard h3{margin:8px 0 12px;font:750 clamp(1.32rem,3vw,1.68rem)/1.32 var(--serif);letter-spacing:-.03em}
+.ticket{background:linear-gradient(115deg,#fff9e9,#ffedc8);font-size:1rem}
+.ticket::before{content:'✦';color:#a76f151c;top:-30px}
+.ticket time,.keyLabel{color:#8f3823}
+.ticket code{display:block;font:800 clamp(1rem,4.7vw,1.45rem)/1.7 monospace;user-select:all;letter-spacing:.01em}
+.ticket button{font-weight:800;font-size:.95rem;color:#114964;min-height:42px;text-decoration:underline;text-underline-offset:4px}
+.ticket button+p{border-top:1px dashed #bb9654;padding-top:14px;margin-top:8px}
+.ticket a{display:inline-block;margin-top:6px;font-weight:700;color:#114964;text-underline-offset:3px}
+#today .ticket{padding:18px 22px}
+.office{margin-top:8vh}
+.office label{display:block;font-weight:750;margin:20px 0}
+.office input{display:block;color:var(--navy);color-scheme:light;border:1px solid #9faab1;font:inherit;width:100%;margin-top:6px;border-radius:12px;padding:12px}
+.office #status:not(:empty){font-weight:750;margin-top:24px}
+.office #redeem{background:#146b55;color:white;box-shadow:none;margin-top:16px}
 dialog{max-width:min(500px,92vw);max-height:88svh}
 dialog::backdrop{background:#041626c9;backdrop-filter:blur(6px)}
 dialog h2{font-size:1.8rem}
@@ -105,12 +128,18 @@ dialog .cta{width:100%;min-height:46px}
 }
 @media(max-width:760px){
   .wrap{width:min(100%,520px)}
-  header{padding:16px 0 13px}
-  .brand{font-size:.81rem;gap:8px;max-width:250px}
+  header{grid-template-columns:1fr auto;padding:13px 0 0;border:0}
+  .tabs{grid-area:2/1/3/3;width:100%}
+  .tabs a{flex:1;padding:10px 4px;font-size:.9rem;white-space:nowrap;gap:5px}
+  .tabs a:last-child{flex:1.45}
+  .brand{font-size:.97rem;gap:8px;max-width:250px}
   .brand svg{width:29px;height:29px}
   .ghost,footer a{font-size:.84rem;padding:10px 13px}
   #presentation{display:flex;flex-direction:column;padding:8px 0 28px}
-  #art{width:min(98%,37svh,352px);min-width:215px;margin:0 auto -6px}
+  #art{width:min(98%,34svh,330px);min-width:190px;margin:0 auto -6px}
+  #presentation:has(#today:not(:empty)) #art{width:20svh;min-width:125px;max-width:200px}
+  #awards h2{text-align:center;margin-bottom:20px}
+  #today .ticket{padding:15px 12px}
   #intro,#result{text-align:center;width:100%}
   h1,#outcome{font-size:clamp(2.24rem,9.25vw,3.2rem);margin:auto}
   .overline{justify-content:center;font-size:.94rem;margin-bottom:8px}

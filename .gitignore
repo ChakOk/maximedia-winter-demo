@@ -1,0 +1,7 @@
+/data/
+.env
+*.sqlite
+!server/quiz-template.sqlite
+*.sqlite-*
+*.zip
+node_modules/
