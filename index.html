@@ -2,6 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <script>
+    // В ранее открытых версиях викторины кнопка возврата ведёт на #offers.
+    if (location.hostname === 'chakok.github.io') {
+      const returnToWinterSite = () => {
+        if (location.hash === '#offers') location.replace('https://qr.telegazeta.ru/maksimedia');
+      };
+      returnToWinterSite();
+      window.addEventListener('hashchange', returnToWinterSite);
+    }
+  </script>
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="Максимедиа · Новогодний сайт">
@@ -39,7 +49,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/logo.jpg" alt="Рекламное агентство Максимедиа" width="310" height="61"></a>
     <nav id="nav" aria-label="Основное меню">
-      <a href="#services">Услуги</a><a href="#weather">Погода</a><a href="teatr/">Викторина</a><a href="#contacts">Контакты</a>
+      <a href="#services">Услуги</a><a href="#weather">Погода</a><a href="teatr/?v=4">Викторина</a><a href="#contacts">Контакты</a>
     </nav>
     <a class="call" href="tel:+73466255009" aria-label="Позвонить 8 (3466) 255-009"><svg><use href="#phone"/></svg><span>8 (3466) 255-009</span></a>
     <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg><use href="#bars"/></svg></button>
@@ -80,7 +90,7 @@
         <span class="soon">Пять вопросов</span>
         <h3>Секрет под ёлкой</h3>
         <p>Загляните под ёлку и узнайте, что вас ждёт сегодня.</p>
-        <a class="btn light" href="teatr/">Пройти викторину</a>
+        <a class="btn light" href="teatr/?v=4">Пройти викторину</a>
       </article>
     </section>
   </div>
